@@ -3,6 +3,7 @@
   'use strict';
 
   const KEY = 'stocklab.demo.v14';
+  const LOW_STOCK_LIMIT = 5;
 
   const initialData = () => ({
     products: [
@@ -83,17 +84,17 @@
 
   const status = p => p.stock === 0
     ? ['Sem estoque', 'zero']
-    : p.stock < 5
+    : p.stock < LOW_STOCK_LIMIT
       ? ['Estoque baixo', 'low']
       : ['Disponível', 'good'];
 
   function render() {
     $('metric-products').textContent = number(data.products.length);
     $('metric-units').textContent = number(data.products.reduce((sum, p) => sum + p.stock, 0));
-    $('metric-value').textContent = money(data.products.reduce((sum, p) => sum + p.price, 0));
-    $('metric-alerts').textContent = number(data.products.filter(p => p.stock < 5).length);
+    $('metric-value').textContent = money(data.products.reduce((sum, p) => sum + p.price * p.stock, 0));
+    $('metric-alerts').textContent = number(data.products.filter(p => p.stock < LOW_STOCK_LIMIT).length);
 
-    const low = data.products.filter(p => p.stock < 5).sort((a, b) => a.stock - b.stock);
+    const low = data.products.filter(p => p.stock < LOW_STOCK_LIMIT).sort((a, b) => a.stock - b.stock);
     $('low-stock-list').innerHTML = low.length
       ? low.map(p => (
           `<div class="item-row">` +
@@ -185,7 +186,7 @@
     const price = Number($('input-price').value);
     const stock = Number($('input-stock').value);
 
-    if (!name || !sku || !Number.isFinite(price) || !Number.isInteger(stock) || stock < 0) {
+    if (!name || !sku || !Number.isFinite(price) || price < 0 || !Number.isInteger(stock) || stock < 0) {
       notify('Revise os campos do produto.');
       return;
     }
@@ -196,6 +197,7 @@
         p.name = name;
         p.sku = sku;
         p.category = category;
+        p.price = price;
         p.stock = stock;
       }
     } else {
@@ -254,6 +256,8 @@
 
     if (type === 'entrada') {
       p.stock += quantity;
+    } else if (type === 'saida') {
+      p.stock -= quantity;
     }
 
     data.movements.push({
