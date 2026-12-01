@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>StockLab | Painel de estoque</title>
-  <link rel="stylesheet" href="styles.css?v=20261130-1">
+  <link rel="stylesheet" href="styles.css?v=20261201-3">
   <script defer src="app.js"></script>
 </head>
 <body>
   <div class="layout">
     <aside class="sidebar">
-      <div class="brand"><span class="brand-icon">S<span class="brand-dot">.</span></span><div><strong>StockLab</strong><small>Gestão simplificada</small></div></div>
+      <div class="brand"><span class="brand-icon">S</span><div><strong>StockLab</strong><small>Gestão simplificada</small></div></div>
       <p class="nav-caption">ESPAÇO DE TRABALHO</p>
       <nav aria-label="Menu principal" class="navigation">
         <button class="nav-link active" data-tab="inicio"><span>▦</span> Visão geral</button>
@@ -19,17 +19,20 @@
         <button class="nav-link" data-tab="movimentacoes"><span>⇅</span> Movimentações</button>
         <button class="nav-link" data-tab="sobre"><span>ⓘ</span> Sobre o sistema</button>
       </nav>
+      <div class="sidebar-storage" role="status" aria-label="Os dados são armazenados localmente neste navegador">
+        <span><strong>Dados locais</strong><small>Neste navegador</small></span>
+      </div>
     </aside>
     <div class="page">
-      <header class="topbar"><div class="breadcrumbs">Workspace <span>/</span> <strong id="crumb">Visão geral</strong></div><div class="top-right"><span class="pill demo">● Demonstração</span><span class="avatar">SL</span></div></header>
+      <header class="topbar"><div class="breadcrumbs">Workspace <span>/</span> <strong id="crumb">Visão geral</strong></div><div class="top-right"><span class="pill demo">Demonstração</span><span class="avatar" aria-label="StockLab">SL</span></div></header>
       <main class="main">
-        <section class="hero"><div><div class="eyebrow">SISTEMA DE GESTÃO · VERSÃO 1.4</div><h1 id="page-title">Visão geral do estoque</h1><p id="page-description">Acompanhe os produtos, o saldo disponível e as últimas movimentações.</p></div><div class="hero-actions"><button class="button ghost" id="reset-btn" title="Voltar aos dados iniciais">↻ Restaurar dados</button><button class="button primary" id="add-btn">＋ Novo produto</button></div></section>
+        <section class="hero"><div><div class="eyebrow">SISTEMA DE GESTÃO · VERSÃO 1.5</div><h1 id="page-title">Visão geral do estoque</h1><p id="page-description">Acompanhe os produtos, o saldo disponível e as últimas movimentações.</p></div><div class="hero-actions"><button class="button ghost" id="reset-btn" title="Voltar aos dados iniciais">↻ Restaurar dados</button><button class="button primary" id="add-btn">＋ Novo produto</button></div></section>
         <div id="toast" class="toast" role="status" aria-live="polite"></div>
         <section class="tab-content" id="tab-inicio">
           <div class="stat-grid">
             <div class="stat-card"><div class="stat-heading">Produtos cadastrados <span class="stat-icon">▤</span></div><div class="stat-number" id="metric-products">-</div><div class="stat-caption">Itens no catálogo</div></div>
             <div class="stat-card"><div class="stat-heading">Unidades em estoque <span class="stat-icon">◈</span></div><div class="stat-number" id="metric-units">-</div><div class="stat-caption">Somatório das quantidades</div></div>
-            <div class="stat-card"><div class="stat-heading">Valor em estoque <span class="stat-icon">R$</span></div><div class="stat-number" id="metric-value">-</div><div class="stat-caption">Avaliação do estoque atual</div></div>
+            <div class="stat-card"><div class="stat-heading">Valor em estoque <span class="stat-icon">R$</span></div><div class="stat-number" id="metric-value">-</div><div class="stat-caption">Preço unitário × quantidade em estoque</div></div>
             <div class="stat-card"><div class="stat-heading">Produtos com alerta <span class="stat-icon warn">!</span></div><div class="stat-number" id="metric-alerts">-</div><div class="stat-caption">Itens abaixo do nível recomendado</div></div>
           </div>
           <div class="two-cols"><div class="panel"><div class="panel-head"><div><h2>Estoque em atenção</h2><p>Produtos que podem exigir reposição.</p></div><span class="tag blue">Acompanhamento</span></div><div id="low-stock-list" class="low-list"></div></div>
@@ -42,7 +45,7 @@
           <div class="table-footer"><span id="table-summary"></span><span>StockLab • catálogo local</span></div></div>
         </section>
         <section class="tab-content hidden" id="tab-movimentacoes"><div class="panel"><div class="panel-head"><div><h2>Histórico de movimentações</h2><p>Entradas e saídas registradas na aplicação.</p></div><button class="button primary compact" id="move-btn">＋ Registrar movimentação</button></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Produto</th><th>Operação</th><th>Quantidade</th><th>Observação</th></tr></thead><tbody id="movement-table"></tbody></table></div></div></section>
-        <section class="tab-content hidden" id="tab-sobre"><div class="panel info-panel"><div class="label-overline">SOBRE O STOCKLAB</div><h2>Uma solução simples para pequenos estoques</h2><p>O StockLab é um sistema fictício de controle de produtos para um comércio de bairro. Esta versão foi disponibilizada à equipe que assumirá a continuidade do projeto.</p><div class="info-grid"><div><b>Versão</b><span>1.4 (demonstração)</span></div><div><b>Armazenamento</b><span>Local neste navegador</span></div><div><b>Público</b><span>Operadores e gestores</span></div><div><b>Manutenção</b><span>Nova equipe de projeto</span></div></div><h3>Solicitação da empresa</h3><p>A empresa deseja melhorar a confiabilidade das informações, reduzir dificuldades operacionais e planejar a próxima versão. A equipe precisa conhecer o produto antes de propor alterações.</p><div class="note">Esta aplicação é um cenário de aprendizagem. Nenhum dado é enviado para servidores externos.</div></div></section>
+        <section class="tab-content hidden" id="tab-sobre"><div class="panel info-panel"><div class="label-overline">SOBRE O STOCKLAB</div><h2>Uma solução simples para pequenos estoques</h2><p>O StockLab é um sistema fictício de controle de produtos para um comércio de bairro. Esta versão foi disponibilizada à equipe que assumirá a continuidade do projeto.</p><div class="info-grid"><div><b>Versão</b><span>1.5 (demonstração)</span></div><div><b>Armazenamento</b><span>Local neste navegador</span></div><div><b>Público</b><span>Operadores e gestores</span></div><div><b>Manutenção</b><span>Nova equipe de projeto</span></div></div><h3>Solicitação da empresa</h3><p>A empresa deseja melhorar a confiabilidade das informações, reduzir dificuldades operacionais e planejar a próxima versão. A equipe precisa conhecer o produto antes de propor alterações.</p><div class="note">Esta aplicação é um cenário de aprendizagem. Nenhum dado é enviado para servidores externos.</div></div></section>
         <footer>StockLab © 2026 · Software fictício para atividade educacional</footer>
       </main>
     </div>

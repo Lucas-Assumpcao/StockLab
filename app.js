@@ -1,4 +1,4 @@
-/* StockLab v1.4 - cenário fictício para continuidade de projeto. */
+/* StockLab v1.5 - cenário fictício para continuidade de projeto. */
 (() => {
   'use strict';
 
