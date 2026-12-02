@@ -1,26 +1,27 @@
-STOCKLAB - VERSAO 1.4 | SISTEMA FICTICIO PARA ANALISE DE PROJETO
+STOCKLAB - VERSAO 1.5 | ACESSO DEMONSTRATIVO NO NAVEGADOR
 
-1) Extraia todo o arquivo ZIP para uma pasta no computador.
-2) Abra o arquivo index.html no navegador Google Chrome ou Microsoft Edge.
-3) Explore as paginas Visao geral, Produtos, Movimentacoes e Sobre o sistema.
-4) Caso precise reiniciar as informacoes, clique em "Restaurar dados".
-5) Os registros ficam apenas no navegador utilizado; nao ha servidor ou banco externo.
+COMO ABRIR
+1) Abra index.html no Google Chrome ou Microsoft Edge.
+2) A tela de entrada apresenta as credenciais demonstrativas.
+3) Clique em "Acessar demonstração" para abrir o painel.
+4) Use "Sair" no cabeçalho para voltar à tela de entrada.
 
-SOBRE O PROJETO
-O sistema foi recebido de uma empresa anterior. A equipe atual devera compreender
-as funcionalidades existentes e elaborar um PLANO DE EVOLUCAO DO SOFTWARE.
-O objetivo NAO e desenvolver casos de teste formais nesta atividade.
+CREDENCIAIS DE DEMONSTRACAO
+E-mail: admin@stocklab.local
+Senha: stocklab123
+
+LIMITES DO ACESSO
+- O login é apenas uma demonstração visual feita com JavaScript e sessionStorage.
+- As credenciais estão no código da página e podem ser descobertas ou contornadas.
+- Este fluxo não autentica usuários de verdade e não protege informações.
+- Os produtos e movimentações continuam no localStorage do navegador atual.
+- Não há servidor, banco de dados, contas individuais ou sincronização entre dispositivos.
+- Não use dados reais ou sensíveis.
 
 ARQUIVOS
-index.html - estrutura da interface
-styles.css - aparencia das telas
-app.js - regras da aplicacao e armazenamento local
-Roteiro_Alunos_StockLab.pdf - orientacoes da atividade
-
-AMBIENTE
-Pode abrir diretamente no navegador, sem instalar Node, banco de dados ou Docker.
-Em navegadores que restringem armazenamento local em arquivos, a turma pode
-utilizar a extensao Live Server do VS Code ou um servidor local HTTP simples.
-
-AVISO
-Software demonstrativo, sem autenticacao e sem backend; nao usar para dados reais.
+index.html - interface do estoque
+login.html, login.css, login.js - tela de entrada demonstrativa
+styles.css - aparência das telas
+app.js - interface, validações e armazenamento local
+PLANO_LOGIN_AUTENTICACAO.md - plano e ajuste de escopo
+Roteiro_Alunos_StockLab.pdf - orientações da atividade

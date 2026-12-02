@@ -242,3 +242,13 @@ A versão demonstrativa atual pode continuar funcionando localmente para apresen
 - Qual o orçamento e quem ficará responsável por operar e manter o serviço de autenticação e a hospedagem?
 - Qual duração de sessão e comportamento em computadores compartilhados são aceitáveis?
 - Há exigência de registrar quem realizou cada entrada, saída, edição ou exclusão?
+
+## Registro do escopo executado
+
+O escopo foi reduzido para uma **tela de login demonstrativa e acesso visual no navegador**, sem servidor, banco de dados ou autenticação real. Esta implementação serve para apresentação da interface e do fluxo; não cumpre os requisitos de segurança descritos nas seções anteriores.
+
+- A página de login aceita as credenciais demonstrativas exibidas na própria tela.
+- O acesso é lembrado somente na sessão da aba com `sessionStorage`; sair remove essa marcação.
+- Produtos e movimentações continuam no `localStorage` do navegador.
+- Não há contas individuais, sincronização, autorização de API ou proteção dos dados. As credenciais e a verificação estão no JavaScript e podem ser contornadas.
+- Uma autenticação real continua dependendo de serviço confiável no servidor e de uma decisão futura de arquitetura, conforme o plano acima.

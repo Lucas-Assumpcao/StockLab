@@ -2,6 +2,18 @@
 (() => {
   'use strict';
 
+  const DEMO_SESSION_KEY = 'stocklab.demo.access';
+  let demoEmail = '';
+  try {
+    demoEmail = sessionStorage.getItem(DEMO_SESSION_KEY) || '';
+  } catch {
+    // Acesso demonstrativo depende apenas da sessão da aba.
+  }
+  if (!demoEmail) {
+    window.location.replace('login.html');
+    return;
+  }
+
   const KEY = 'stocklab.demo.v14';
   const LOW_STOCK_LIMIT = 5;
 
@@ -52,6 +64,8 @@
 
   let currentTab = 'inicio';
   let notificationTimer;
+  const accountEmail = $('account-email');
+  if (accountEmail) accountEmail.textContent = demoEmail;
 
   function notify(message) {
     const el = $('toast');
@@ -311,6 +325,10 @@
   $('movement-form').addEventListener('submit', saveMovement);
 
   $('export-btn').addEventListener('click', exportCsv);
+  $('logout-btn').addEventListener('click', () => {
+    sessionStorage.removeItem(DEMO_SESSION_KEY);
+    window.location.replace('login.html');
+  });
   $('reset-btn').addEventListener('click', () => {
     if (confirm('Restaurar os dados iniciais da demonstração? As alterações feitas neste navegador serão perdidas.')) {
       data = initialData();

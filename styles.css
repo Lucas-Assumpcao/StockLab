@@ -21,3 +21,9 @@
 /* Alinhamento da marca e remoção do antigo ponto decorativo. */
 .brand{width:100%;justify-content:center}
 .brand-icon{flex:0 0 43px}
+
+.account-email{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#59637a;font-size:12px}
+.logout-button{border:1px solid var(--line);border-radius:8px;background:#fff;color:#59637a;padding:8px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.logout-button:hover{background:#f8f7ff;border-color:#d9d5fb;color:#5145c6}
+.logout-button:focus-visible{outline:2px solid #a99fff;outline-offset:2px}
+@media(max-width:700px){.topbar{padding:0 14px}.top-right{gap:8px}.account-email{max-width:110px;font-size:10px}.topbar .demo{padding:7px 8px;font-size:10px}.logout-button{padding:7px 9px;font-size:11px}}
